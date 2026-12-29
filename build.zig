@@ -83,6 +83,19 @@ pub fn build(b: *std.Build) void {
         }),
     });
 
+    const zglfw = b.dependency("zglfw", .{
+        .target = target,
+        .optimize = optimize,
+    });
+    exe.root_module.addImport("zglfw", zglfw.module("root"));
+
+    if (target.result.os.tag != .emscripten) {
+        exe.root_module.linkLibrary(zglfw.artifact("glfw"));
+    }
+
+    const zopengl = b.dependency("zopengl", .{});
+    exe.root_module.addImport("zopengl", zopengl.module("root"));
+
     // This declares intent for the executable to be installed into the
     // install prefix when running `zig build` (i.e. when executing the default
     // step). By default the install prefix is `zig-out/` but can be overridden
