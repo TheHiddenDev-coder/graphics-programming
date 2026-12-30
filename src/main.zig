@@ -2,7 +2,7 @@ const std = @import("std");
 const glfw = @import("zglfw");
 const opengl = @import("zopengl");
 
-const engine = @import("engine/Engine.zig");
+const engine = @import("engine");
 
 const gl = opengl.bindings;
 
@@ -14,8 +14,8 @@ pub fn main() !void {
     // create window
     glfw.windowHint(.resizable, false);
     const window = try glfw.Window.create(
-        engine.Constants.window_width,
-        engine.Constants.window_height,
+        engine.Windowing.window_width,
+        engine.Windowing.window_height,
         "Temu Pong",
         null,
         null,
